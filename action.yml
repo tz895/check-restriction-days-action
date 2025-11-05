@@ -1,0 +1,19 @@
+name: 'Check Restriction Days'
+description: 'This action checks if the current date/time is within any of the specified restriction periods.'
+inputs:
+  restrictions: # id of input
+    description: 'The JSON array of restriction periods, e.g. ''[{"type": "date-range", "start": "2024-01-01", "end": "2024-01-07"}, {"type": "weekly", "days": [1, 5]}]'''
+    required: true
+  timezone: # id of input
+    description: 'The timezone to use for date/time calculations (e.g., "America/New_York", "UTC"). Defaults to UTC.'
+    required: false
+    default: 'UTC'
+outputs:
+  is-restricted: # id of output
+    description: 'The result indicating if the current date/time is within any restriction period'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+branding:
+  icon: 'lock'
+  color: 'red'
